@@ -133,6 +133,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--cy);outline:none}
 .edb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.edb button{min-height:36px;min-width:40px;padding:0 10px;border-radius:10px;background:var(--c2);font-weight:600;font-size:13px}.edb button:disabled{opacity:.3}.edb .rm{color:var(--o)}
 button.si,button.go,.prog{color:var(--ink)}
 .pbtn{width:100%;text-align:left;color:var(--ink);align-items:center}.pbtn .sw{color:var(--mute);font-size:15px;width:22px;text-align:right}.pbtn:hover .sw{color:var(--g)}
+.bigimg video{width:100%;height:100%;object-fit:cover;display:block}.vid.on{color:#06140c;background:var(--g);border:0;cursor:pointer}.vb{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:var(--g);color:#06140c;display:grid;place-items:center}
 .vid{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--mute);background:var(--c2);padding:3px 8px;border-radius:8px;margin-top:6px}
 .restbar{position:fixed;left:0;right:0;bottom:66px;z-index:22;padding:0 12px calc(8px + env(safe-area-inset-bottom))}
 .restbar div{max-width:536px;margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--cy);color:#04161c;border-radius:16px;padding:10px 12px 10px 16px;font-weight:700;box-shadow:0 10px 30px rgb(0 0 0/.4)}
@@ -645,6 +646,8 @@ async function aiJSON(prompt,o={}){if(AI_CFG.provider==='gemini')return JSON.par
 /* ---------- Estado extra ---------- */
 Object.assign(U,{tab:'home',nsub:'diario',tsub:'rutinas',psub:'metricas',mod:'gym',grp:'todos',exq:'',progOpen:null,wk:null,cel:[]});
 ['workouts','progs'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.medals||typeof S.medals!=='object')S.medals={};
+const VID=new Set(["press-hombro-mancuernas-h", "press-militar-h"]);
+function exVid(id,sx){const o=sx==='m'?'h':'m';return VID.has(id+'-'+sx)?'vid/'+id+'-'+sx+'.mp4':VID.has(id+'-'+o)?'vid/'+id+'-'+o+'.mp4':null}
 const app=document.getElementById('app');
 if(!S.planEdits||typeof S.planEdits!=='object')S.planEdits={};if(!Array.isArray(S.dislikes))S.dislikes=[];
 {const _c=cands;cands=function(){return _c.apply(null,arguments).filter(f=>!S.dislikes.includes(f.id))};
@@ -806,7 +809,7 @@ function progDetail(p){const P=S.profile,mine=P.prog===p.id;return`<div class="p
 function library(){const q=norm(U.exq||'');const list=Object.values(EX).filter(e=>(U.grp==='todos'||e.g===U.grp)&&(!q||norm(e.n).includes(q)));
  return`<input id="exq" type="search" placeholder="Buscar ejercicio" value="${esc(U.exq||'')}" autocomplete="off"><div class="chips">${[['todos','Todos']].concat(Object.entries(GRP)).map(g=>`<button class="chip ${U.grp===g[0]?'on':''}" data-a="grp" data-v="${g[0]}">${g[1]}</button>`).join('')}</div>
  <div class="exl" id="exl">${exCards(list)}</div>`}
-const exCards=list=>list.length?list.map(e=>`<button class="exc" data-a="ex" data-v="${e.id}"><div class="im">${exThumb(e.id)}</div><div class="t">${esc(e.n)}<span>${GRP[e.g]} · ${esc(e.eq)}</span></div></button>`).join(''):'<p class="empty">No hay ejercicios con ese nombre.</p>';
+const exCards=list=>list.length?list.map(e=>`<button class="exc" data-a="ex" data-v="${e.id}"><div class="im" style="position:relative">${exThumb(e.id)}${exVid(e.id,sx())?`<span class="vb">${I.play}</span>`:''}</div><div class="t">${esc(e.n)}<span>${GRP[e.g]} · ${esc(e.eq)}</span></div></button>`).join(''):'<p class="empty">No hay ejercicios con ese nombre.</p>';
 function historial(){const ws=[...S.workouts].reverse();if(!ws.length)return`<div class="card"><p class="empty" style="margin:0">Aún no has completado ningún entreno. Elige una rutina y pulsa “Empezar”.</p></div>`;
  return`<section class="card"><div class="grid2"><div class="stat"><span>Entrenos</span><b class="num">${ws.length}</b></div><div class="stat"><span>Esta semana</span><b class="num">${ws.filter(w=>w.d>=addDays(today(),-6)).length}</b></div></div>${ws.slice(0,15).map(w=>`<div class="it"><span class="nm"><b>${esc(w.ses)}</b><span>${esc(w.pn)} · ${dlabel(w.d)}</span></span><span class="mute sm num">${w.min} min · ${w.sets} series${w.log&&w.log.some(l=>l.sets.some(x=>x.kg))?' · '+kgf(w.log.reduce((a,l)=>a+sm(l.sets).vol,0))+' kg':''}</span><button class="x" data-a="wkdel" data-v="${w.id}" aria-label="Borrar">${I.x}</button></div>`).join('')}</section>`}
 
@@ -864,7 +867,7 @@ function player(){const W=U.wk,s=wkSes(W),el=Date.now()-W.t0,tot=s.items.reduce(
  return`<div class="ph"><div class="row"><button class="chip" data-a="wk-cancel">Salir</button><span class="badge num" id="wk-clock">${cap?(el<cap?'Quedan '+fm(cap-el):'Tiempo cumplido'):fm(el)}</span></div><h1 style="margin-top:12px">${esc(s.n)}</h1><p>${W.free?'Añade ejercicios y apunta tus series':esc(wkName(W))+(s.fmt?' · '+esc(s.fmt):'')}</p>
  <div class="bar" style="margin-top:12px"><i style="width:${tot?dn/tot*100:0}%;background:var(--g)"></i></div><p class="cs num">${dn} de ${tot} series</p></div><div class="wrap">
  ${s.items.length?'':`<div class="card"><p class="empty" style="margin:0">Añade el primer ejercicio de tu entreno libre.</p></div>`}
- ${s.items.map((it,ii)=>{const e=EX[it.e],sg=suggest(it),n=W.n[it.k]||it.s,tm=isTime(it.r);return`<section class="card"><div class="si" style="border:0;padding:0"><button class="im" data-a="ex" data-v="${it.e}" aria-label="Ver ${esc(e.n)}">${exThumb(it.e)}</button><span><b>${esc(e.n)}</b><span>${it.s>1?it.s+' series × ':''}${esc(it.r)}${it.d?' · descanso '+it.d+' s':''}</span><br><span class="vid">${I.play}Vídeo próximamente</span></span></div>
+ ${s.items.map((it,ii)=>{const e=EX[it.e],sg=suggest(it),n=W.n[it.k]||it.s,tm=isTime(it.r);return`<section class="card"><div class="si" style="border:0;padding:0"><button class="im" data-a="ex" data-v="${it.e}" aria-label="Ver ${esc(e.n)}">${exThumb(it.e)}</button><span><b>${esc(e.n)}</b><span>${it.s>1?it.s+' series × ':''}${esc(it.r)}${it.d?' · descanso '+it.d+' s':''}</span><br>${exVid(it.e,sx())?`<button class="vid on" data-a="ex" data-v="${it.e}">${I.play}Ver vídeo</button>`:`<span class="vid">${I.play}Vídeo próximamente</span>`}</span></div>
   ${sg?`<div class="sug"><span>Última vez (${dlabel(sg.last.d).toLowerCase()}): <b class="num">${esc(lastTxt(sg.last))}</b></span><span class="num">${esc(sg.txt)}</span></div>`:''}
   <div class="sr sh"><span>Serie</span><span>${tm?'Seg':'Reps'}</span><span>Kg</span><span></span></div>
   ${Array.from({length:n},(_,k)=>{const key=it.k+'-'+k,v=W.vals[key]||{},pr=sg&&sg.last.sets[k],dr=v.r??(pr&&!sg?pr.r:(sg?sg.reps:tgtNum(it.r)||'')),dk=v.kg??(sg&&sg.kg?sg.kg:'');return`<div class="sr ${W.done[key]?'ok':''}"><b>${k+1}</b><input type="number" inputmode="numeric" data-wr="${key}" data-f="r" value="${dr}" aria-label="${tm?'Segundos':'Repeticiones'} serie ${k+1}"><input type="number" inputmode="decimal" step="0.5" data-wr="${key}" data-f="kg" value="${dk}" placeholder="—" aria-label="Kilos serie ${k+1}"><button class="ckb" data-a="set" data-i="${it.k}" data-k="${k}" data-d="${it.d}" aria-label="Serie ${k+1} hecha">${I.ok}</button></div>`}).join('')}
@@ -936,11 +939,11 @@ function viewYo(){const P=S.profile,T=targets();return`<div class="ph"><h1>${P.n
 /* ---------- Hojas ---------- */
 function exSheet(id){const e=EX[id],has2=e.img.length>1,s=U.exSx||(e.img.includes(sx())?sx():e.img[0]),src=e.img.length?'ex/'+id+'-'+s+'.webp':null;
  return`<div class="row" style="margin-bottom:10px"><h2 style="font-size:21px">${esc(e.n)}</h2><button class="x" data-a="close" aria-label="Cerrar">${I.x}</button></div>
- <div class="bigimg">${src?`<img src="${src}" alt="Ilustración de ${esc(e.n)}">`:`<div style="text-align:center;color:#7c868c">${I.dumb}<p style="margin:6px 0 0;font-size:14px">Ilustración en preparación</p></div>`}</div>
+ <div class="bigimg">${exVid(id,s)?`<video src="${exVid(id,s)}" ${src?`poster="${src}"`:''} autoplay loop muted playsinline aria-label="Vídeo de ${esc(e.n)}"></video>`:src?`<img src="${src}" alt="Ilustración de ${esc(e.n)}">`:`<div style="text-align:center;color:#7c868c">${I.dumb}<p style="margin:6px 0 0;font-size:14px">Ilustración en preparación</p></div>`}</div>
  ${has2?`<div class="seg" style="margin-top:10px"><button class="${s==='m'?'on':''}" data-a="exsx" data-v="m">Chica</button><button class="${s==='h'?'on':''}" data-a="exsx" data-v="h">Chico</button></div>`:''}
  <div class="chips" style="margin-top:12px"><span class="badge">${GRP[e.g]}</span><span class="badge">${esc(e.eq)}</span></div>
  <p style="margin:12px 0 0"><b>Técnica:</b> ${esc(e.tip)}</p>
- <div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center;background:var(--c2)"><span class="ic" style="width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--mute)">${I.play}</span><span><b>Vídeo</b><span class="cs" style="display:block">Próximamente: demostración en vídeo de este ejercicio.</span></span></div>`}
+ ${exVid(id,s)?'':`<div class="card" style="margin-top:12px;display:flex;gap:12px;align-items:center;background:var(--c2)"><span class="ic" style="width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--mute)">${I.play}</span><span><b>Vídeo</b><span class="cs" style="display:block">Próximamente: demostración en vídeo de este ejercicio.</span></span></div>`}`}
 function sheet(){const s=U.sheet;if(!s)return'';let b='';
  if(s.type==='ex')b=exSheet(s.id);
  else if(s.type==='prog')b=exProgSheet(s.id);
