@@ -117,6 +117,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--cy);outline:none}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--c2);color:var(--mute)}
 .thumbs{display:flex;gap:6px}.thumbs img,.thumbs .ph0{width:54px;height:54px;border-radius:12px;background:#f4f5f2;object-fit:cover;flex:none}
 .ph0{display:grid!important;place-items:center;color:#9aa3a8;background:#e9ece8!important}
+.ph0.cb{color:#4c9aff;background:#1d2a44!important}.ph0.cr{color:#ff8a4c;background:#3a2620!important}.im .ph0{width:100%;height:100%}.im:has(.ph0.cb){background:#1d2a44;padding:0}.im:has(.ph0.cr){background:#3a2620;padding:0}.ph0.cb svg,.ph0.cr svg{width:42%;height:42%;min-width:22px;min-height:22px}
 .exl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .exc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left}
 .exc .im{aspect-ratio:1;background:#f4f5f2;display:grid;place-items:center}.exc img{width:100%;height:100%;object-fit:cover;display:block}
@@ -571,16 +572,52 @@ const EXR=[
 ["thruster","Thruster","funcional","Barra o mancuernas","Sentadilla frontal que enlaza con press sobre la cabeza."],
 ["remo-ergometro","Remo ergómetro","funcional","Remo","Piernas, tronco, brazos; vuelve en orden inverso."],
 ["comba","Comba (saltos dobles o simples)","funcional","Comba","Saltos bajos, muñecas giran la comba."],
-["toes-to-bar","Pies a la barra","abdomen","Barra","Colgado, lleva las puntas de los pies a la barra."]
+["toes-to-bar","Pies a la barra","abdomen","Barra","Colgado, lleva las puntas de los pies a la barra."],
+["rodaje-z2-bici","Rodaje suave (zona 2)","bici","Bici o rodillo","Ritmo en el que puedes hablar en frases completas: 60–70 % de tu frecuencia cardiaca máxima."],
+["cadencia-bici","Técnica de pedaleo: cadencia alta","bici","Bici o rodillo","Bloques a 95–105 rpm con poca resistencia; caderas quietas en el sillín."],
+["sweet-spot","Sweet spot","bici","Bici o rodillo","Esfuerzo exigente pero sostenible (88–94 % de tu FTP, 7 de 10 de esfuerzo)."],
+["umbral-bici","Intervalos de umbral","bici","Bici o rodillo","Ritmo que podrías aguantar una hora (95–100 % FTP). Respiración intensa pero controlada."],
+["vo2-bici","Series VO2 máx.","bici","Bici o rodillo","Esfuerzo muy duro (110–120 % FTP, 9 de 10). Recupera lo mismo que dura la serie."],
+["sprints-bici","Sprints","bici","Bici","Arranques de 10–15 s a tope, de pie; recupera completamente entre sprints."],
+["fondo-bici","Salida larga de fondo","bici","Bici de carretera","Ritmo suave y constante. Come cada 40–45 min y bebe con frecuencia."],
+["subida-bici","Subida en bloques","bici","Bici","Sube sentado a ritmo constante; levántate solo en los tramos más duros."],
+["mtb-tecnica","Técnica MTB: curvas y frenada","bici","Bici de montaña","Mirada lejos, pedales a la misma altura en bajada, frena antes de la curva, no dentro."],
+["mtb-explosivos","Esfuerzos cortos en subida (MTB)","bici","Bici de montaña","Repechos de 20–40 s a tope, como en un trazado de XC. Baja suave para recuperar."],
+["mtb-ruta","Ruta de montaña","bici","Bici de montaña","Gestiona el esfuerzo en las subidas largas y relaja brazos en las bajadas."],
+["ruta-carretera","Salida en carretera","bici","Bici de carretera","Registra aquí cualquier salida libre en carretera."],
+["rodaje-run","Rodaje suave","running","Zapatillas","Ritmo conversacional. Si no puedes hablar, baja el ritmo."],
+["caminar-correr","Caminar y correr","running","Zapatillas","Alterna caminar y trotar suave. Ve reduciendo los tramos andando cada semana."],
+["series-cortas","Series cortas (400 m)","running","Pista o recta llana","Ritmo rápido pero igual en todas las series. Trota 200 m para recuperar."],
+["series-largas","Series largas (1.000 m)","running","Pista o recta llana","Ritmo de tu mejor 5–10 km. Recupera 2–3 min trotando."],
+["tempo-run","Carrera a ritmo de umbral (tempo)","running","Zapatillas","Ritmo «cómodamente duro»: podrías decir frases cortas, no conversar."],
+["fartlek","Fartlek","running","Zapatillas","Cambios de ritmo libres: acelera hasta un punto de referencia y vuelve a ritmo suave."],
+["cuestas-run","Cuestas","running","Cuesta del 4–8 %","Sube con zancada corta y brazos activos; baja trotando muy suave."],
+["progresivos","Progresivos (rectas)","running","Recta llana","80–100 m acelerando poco a poco hasta casi sprint, sin tensión."],
+["tecnica-carrera","Técnica de carrera","running","Recta llana","Skipping, talones al glúteo y zancada amplia; 20–30 m cada ejercicio."],
+["tirada-larga-run","Tirada larga","running","Zapatillas","El rodaje más largo de la semana, muy suave. Lleva agua si pasa de una hora."],
+["carrera-libre","Carrera","running","Zapatillas","Registra aquí cualquier carrera libre."],
+["step-up","Subida al cajón (step-up)","piernas","Cajón o banco","Empuja con la pierna de arriba, sin impulsarte con la de abajo."],
+["sentadilla-isometrica","Sentadilla isométrica en pared","piernas","Pared","Muslos paralelos al suelo, espalda pegada a la pared."],
+["talon-unilateral","Elevación de talón a una pierna","piernas","Escalón","Baja el talón por debajo del escalón y sube hasta la punta."],
+["pm-unilateral","Peso muerto a una pierna","piernas","Mancuerna o kettlebell","Cadera nivelada; la pierna libre sube a la vez que bajas el tronco."],
+["zancada-lateral","Zancada lateral","gluteos","Peso corporal","Cadera atrás, rodilla sobre el pie; la otra pierna estirada."],
+["puente-unilateral","Puente de glúteo a una pierna","gluteos","Esterilla","Sube la cadera sin que se incline hacia un lado."],
+["almeja","Almeja (clamshell)","gluteos","Banda elástica","Tumbado de lado, abre la rodilla sin rotar la pelvis."],
+["monster-walk","Paso lateral con banda","gluteos","Banda elástica","Semiflexionado, pasos laterales cortos manteniendo tensión en la banda."],
+["estiramiento-flexor","Estiramiento de flexor de cadera","movilidad","Esterilla","Rodilla atrás en el suelo, aprieta el glúteo y lleva la cadera adelante."],
+["estiramiento-isquios","Estiramiento de isquiotibiales","movilidad","Esterilla","Pierna estirada, inclínate desde la cadera con la espalda recta."],
+["movilidad-toracica","Movilidad torácica (libro abierto)","movilidad","Esterilla","De lado, rodillas juntas, abre el brazo de arriba siguiéndolo con la mirada."],
+["foam-roller","Rodillo de espuma: piernas","movilidad","Foam roller","Pasa despacio por cuádriceps, gemelos y glúteos; para en los puntos tensos."],
+["pantorrilla-estiramiento","Estiramiento de gemelo y sóleo","movilidad","Pared","Talón en el suelo; con rodilla estirada y luego flexionada."]
 ];
-const GRP={piernas:'Piernas',gluteos:'Glúteos',espalda:'Espalda',pecho:'Pecho',hombro:'Hombro',biceps:'Bíceps',triceps:'Tríceps',abdomen:'Abdomen y core',funcional:'Funcional y cardio'};
+const GRP={piernas:'Piernas',gluteos:'Glúteos',espalda:'Espalda',pecho:'Pecho',hombro:'Hombro',biceps:'Bíceps',triceps:'Tríceps',abdomen:'Abdomen y core',funcional:'Funcional y cardio',bici:'Ciclismo',running:'Running',movilidad:'Movilidad'};
 const IMG={"sentadilla-trasera": ["m", "h"], "sentadilla-goblet": ["m", "h"], "prensa-45": ["m", "h"], "sentadilla-hack": ["m", "h"], "extension-cuadriceps": ["m", "h"], "sentadilla-bulgara": ["m", "h"], "peso-muerto-rumano": ["m", "h"], "curl-femoral-tumbado": ["m", "h"], "curl-femoral-sentado": ["m", "h"], "curl-femoral-pie": ["m", "h"], "buenos-dias": ["m", "h"], "hip-thrust": ["m", "h"], "hip-thrust-maquina": ["m", "h"], "patada-gluteo-polea": ["m", "h"], "aductores": ["m", "h"], "abductores": ["m", "h"], "talones-pie": ["m", "h"], "talones-sentado": ["m", "h"], "talones-prensa": ["m", "h"], "talones-multipower": ["m", "h"], "crunch-maquina": ["m", "h"], "crunch-polea": ["m", "h"], "crunch-declinado": ["m", "h"], "situps": ["m", "h"], "rueda-abdominal": ["m", "h"], "elev-piernas-colgado": ["m", "h"], "elev-rodillas-silla": ["m", "h"], "elev-piernas-banco": ["m", "h"], "tijeras": ["m", "h"], "mountain-climbers": ["m", "h"], "giros-rusos": ["m", "h"], "lenador-polea": ["m", "h"], "flexion-lateral": ["m", "h"], "crunch-oblicuo": ["m", "h"], "rotacion-torso": ["m", "h"], "plancha": ["m", "h"], "plancha-lateral": ["m", "h"], "press-pallof": ["m", "h"], "paseo-granjero": ["m", "h"], "dead-bug": ["m", "h"], "dominadas": ["m", "h"], "dominadas-asistidas": ["m", "h"], "jalon-ancho": ["m", "h"], "jalon-estrecho": ["m", "h"], "jalon-palanca": ["m", "h"], "remo-barra": ["m", "h"], "remo-pendlay": ["m", "h"], "remo-barra-t": ["m", "h"], "remo-mancuerna": ["m", "h"], "remo-mancuernas-inclinado": ["m", "h"], "remo-polea-baja": ["m", "h"], "remo-maquina": ["m", "h"], "remo-hammer": ["m", "h"], "remo-unilateral-polea": ["m", "h"], "pullover-polea": ["m", "h"], "peso-muerto": ["m", "h"], "hiperextensiones": ["m", "h"], "rack-pull": ["m", "h"], "curl-barra": ["m", "h"], "curl-ez": ["m", "h"], "curl-scott": ["m", "h"], "curl-arana": ["m", "h"], "curl-invertido": ["m", "h"], "curl-alterno": ["m", "h"], "curl-inclinado": ["m", "h"], "curl-concentrado": ["m", "h"], "curl-martillo": ["m", "h"], "curl-zottman": ["m", "h"], "curl-polea": ["m", "h"], "curl-martillo-polea": ["m", "h"], "curl-bayesian": ["m", "h"], "curl-hercules": ["m", "h"], "curl-unilateral-polea": ["m", "h"], "curl-maquina": ["m", "h"], "curl-scott-maquina": ["m", "h"], "chin-ups": ["m", "h"], "curl-trx": ["m", "h"], "ext-cuerda": ["m", "h"], "ext-barra": ["m", "h"], "ext-invertido": ["m", "h"], "ext-nuca-polea": ["m", "h"], "ext-unilateral-polea": ["m", "h"], "patada-polea": ["m", "h"], "press-cerrado": ["m", "h"], "press-frances-ez": ["m", "h"], "ext-nuca-mancuerna": ["m", "h"], "patada-mancuerna": ["m", "h"], "ext-nuca-unilateral": ["m", "h"], "press-frances-mancuernas": ["m", "h"], "ext-maquina": ["m", "h"], "fondos-maquina": ["m", "h"], "fondos-asistidos": ["m", "h"], "press-cerrado-smith": ["m", "h"], "ext-nuca-palanca": ["m", "h"], "fondos-paralelas": ["m", "h"], "fondos-banco": ["m", "h"], "flexiones-diamante": ["m", "h"], "flexiones-inclinadas": ["m", "h"], "press-militar": ["m", "h"], "press-hombro-mancuernas": ["m", "h"], "press-arnold": ["m", "h"], "press-hombro-maquina": ["m", "h"], "press-hombro-palanca": ["m", "h"], "press-militar-smith": ["m", "h"], "elev-frontal": ["m", "h"], "elev-frontal-polea": ["m", "h"], "elev-laterales": ["m", "h"], "elev-laterales-sentado": ["m", "h"], "elev-lateral-polea": ["m", "h"], "elev-laterales-maquina": ["m", "h"], "elev-lateral-inclinado": ["m", "h"], "remo-menton": ["m", "h"], "remo-menton-polea": ["m", "h"], "pajaros": ["m", "h"], "pajaros-banco": ["m", "h"], "pec-deck-inverso": ["m", "h"], "pajaros-poleas": ["m", "h"], "face-pull": ["m", "h"], "remo-cuello-palanca": ["m", "h"], "encogimientos-barra": ["m", "h"], "encogimientos-mancuernas": ["m", "h"], "encogimientos-smith": ["m", "h"], "rotacion-externa": ["m", "h"], "y-raises": ["m", "h"], "press-banca": ["m"], "press-mancuernas": ["m"], "aperturas": ["m"], "chest-press-maquina": ["m"], "chest-press-palanca": ["m"], "press-banca-smith": ["m"], "press-palanca-tumbado": ["m"], "press-inclinado": ["m"], "press-inclinado-mancuernas": ["m"], "aperturas-inclinadas": ["m"], "press-inclinado-maquina": ["m"], "press-inclinado-palanca": ["m"], "press-inclinado-smith": ["m"], "press-inclinado-unilateral": ["m"], "cruce-poleas-bajas": ["m"], "press-declinado": ["m"], "press-declinado-mancuernas": ["m"], "fondos-pecho": ["m"], "press-declinado-palanca": ["m"], "press-declinado-smith": ["m"], "fondos-sentado-maquina": ["m"], "fondos-asistidos-pecho": ["m"], "cruce-poleas-altas": ["m"], "pec-deck": ["m"], "pec-fly": ["m"], "cruce-poleas": ["m"], "aperturas-cables": ["m"], "pullover-mancuerna": ["m"], "press-hex": ["m"], "burpees": ["m", "h"], "sentadilla-salto": ["m", "h"], "jumping-jacks": ["m", "h"], "sentadilla-aire": ["m", "h"], "zancadas": ["h"], "puente-gluteo": ["h"], "superman": ["h"], "rodillas-altas": ["h"], "flexiones": ["h", "m"], "flexiones-pica": ["h", "m"], "remo-australiano": ["h", "m"], "pistol": ["h", "m"], "l-sit": ["h", "m"], "pino-pared": ["h", "m"], "muscle-up": ["h", "m"], "toes-to-bar": ["h", "m"], "kb-swing": ["h", "m"], "wall-ball": ["h", "m"], "box-jump": ["h", "m"], "thruster": ["h", "m"], "remo-ergometro": ["h", "m"], "comba": ["h", "m"]};
 const EX={};EXR.forEach(a=>EX[a[0]]={id:a[0],n:a[1],g:a[2],eq:a[3],tip:a[4],img:IMG[a[0]]||[],video:null});
 function exImg(id,sx){const e=EX[id];if(!e||!e.img.length)return null;const s=e.img.includes(sx)?sx:e.img[0];return'ex/'+id+'-'+s+'.webp'}
 
 /* ---------- Rutinas ---------- */
 // sesión: {n, fmt?, items:[[id, series, reps, descanso s]]}
-const X=(e,s,r,d)=>({e,s,r,d});
+const X=(e,s,r,d,m)=>m?{e,s,r,d,m}:{e,s,r,d};
 const PROGS=[
 {id:'fb-ini',mod:'gym',n:'Cuerpo completo para empezar',lvl:'Principiante',dias:3,min:50,d:'Tres días alternos (A-B-A, luego B-A-B). Aprende la técnica de los básicos.',
  ses:[{n:'Día A',items:[X('sentadilla-goblet',3,'10',90),X('press-mancuernas',3,'10',90),X('jalon-ancho',3,'10',90),X('hip-thrust',3,'12',90),X('press-hombro-maquina',3,'12',60),X('plancha',3,'30 s',45)]},
@@ -621,9 +658,43 @@ const PROGS=[
       {n:'Torso',items:[X('flexiones',4,'máx.',90),X('remo-mancuerna',4,'10 por brazo',60),X('pajaros',3,'15',45),X('curl-alterno',3,'12',45),X('patada-mancuerna',3,'12',45)]},
       {n:'Core',items:[X('giros-rusos',3,'20',45),X('paseo-granjero',3,'30 m por lado',60),X('flexion-lateral',3,'12 por lado',45),X('dead-bug',3,'10 por lado',45)]}]},
 {id:'hiit',mod:'casa',n:'HIIT 20 minutos',lvl:'Todos los niveles',dias:3,min:20,d:'Circuito: 40 s de trabajo y 20 s de descanso. 4 vueltas.',
- ses:[{n:'Circuito',fmt:'40 s trabajo / 20 s descanso, 4 vueltas',cap:20,items:[X('burpees',4,'40 s',20),X('sentadilla-salto',4,'40 s',20),X('mountain-climbers',4,'40 s',20),X('jumping-jacks',4,'40 s',20),X('plancha',4,'40 s',20)]}]}
+ ses:[{n:'Circuito',fmt:'40 s trabajo / 20 s descanso, 4 vueltas',cap:20,items:[X('burpees',4,'40 s',20),X('sentadilla-salto',4,'40 s',20),X('mountain-climbers',4,'40 s',20),X('jumping-jacks',4,'40 s',20),X('plancha',4,'40 s',20)]}]},
+{id:'bici-base',mod:'bici',n:'Carretera: base aeróbica',lvl:'Principiante',dias:3,min:75,d:'Construye resistencia rodando suave. La base de cualquier ciclista.',
+ ses:[{n:'Rodaje Z2',fmt:'Calienta 10 min, rueda en zona 2 y suelta 5 min',items:[X('rodaje-z2-bici',1,'60 min en zona 2',0,60)]},
+      {n:'Cadencia',fmt:'Calienta 15 min; 6 bloques de 3 min a 100 rpm con 2 min suaves',items:[X('cadencia-bici',1,'6 × 3 min a 100 rpm',0,50)]},
+      {n:'Fondo',fmt:'Salida larga a ritmo suave. Come y bebe durante la salida.',items:[X('fondo-bici',1,'2 h a ritmo suave',0,120)]}]},
+{id:'bici-ftp',mod:'bici',n:'Carretera: mejorar FTP',lvl:'Intermedio',dias:4,min:80,d:'Sweet spot, umbral y VO2 para ir más rápido. Si no tienes potenciómetro, usa la escala de esfuerzo.',
+ ses:[{n:'Sweet spot',fmt:'Calienta 15 min; 3 × 12 min al 90 % FTP con 4 min suaves',items:[X('sweet-spot',1,'3 × 12 min al 88–94 % FTP',0,75)]},
+      {n:'Umbral',fmt:'Calienta 15 min; 2 × 20 min al umbral con 5 min suaves',items:[X('umbral-bici',1,'2 × 20 min al 95–100 % FTP',0,75)]},
+      {n:'VO2 máx.',fmt:'Calienta 20 min; 5 × 4 min muy duros con 4 min suaves',items:[X('vo2-bici',1,'5 × 4 min al 110–120 % FTP',0,70)]},
+      {n:'Fondo con sprints',fmt:'Salida larga suave con 6 sprints repartidos',items:[X('fondo-bici',1,'2–3 h a ritmo suave',0,150),X('sprints-bici',6,'12 s a tope',0)]}]},
+{id:'mtb',mod:'bici',n:'Montaña (MTB): potencia y técnica',lvl:'Intermedio',dias:3,min:75,d:'Esfuerzos explosivos, técnica en bajada y rutas largas de montaña.',
+ ses:[{n:'Explosividad',fmt:'Calienta 15 min; 3 bloques de 6 repechos de 30 s',items:[X('mtb-explosivos',1,'3 × 6 × 30 s a tope',0,60)]},
+      {n:'Técnica',fmt:'Circuito corto con curvas y bajadas; repítelo a velocidad creciente',items:[X('mtb-tecnica',1,'45 min de circuito técnico',0,45)]},
+      {n:'Ruta larga',fmt:'Ruta de montaña con desnivel a ritmo sostenible',items:[X('mtb-ruta',1,'2–3 h con desnivel',0,150)]}]},
+{id:'bici-fuerza',mod:'bici',n:'Fuerza y movilidad para ciclistas',lvl:'Todos los niveles',dias:2,min:45,d:'Piernas más potentes, core estable y cadera suelta. Complementa tus salidas.',
+ ses:[{n:'Fuerza',items:[X('sentadilla-goblet',4,'8–10',90),X('pm-unilateral',3,'8 por pierna',60),X('step-up',3,'10 por pierna',60),X('puente-unilateral',3,'12 por pierna',45),X('plancha',3,'40 s',45),X('dead-bug',3,'10 por lado',45)]},
+      {n:'Movilidad',items:[X('estiramiento-flexor',2,'45 s por lado',15),X('estiramiento-isquios',2,'45 s por lado',15),X('movilidad-toracica',2,'10 por lado',15),X('foam-roller',1,'5 min',0),X('superman',3,'12',30)]}]},
+{id:'run-5k',mod:'run',n:'De 0 a 5 km',lvl:'Principiante',dias:3,min:30,d:'Empieza alternando caminar y correr. En unas 8 semanas correrás 5 km seguidos.',
+ ses:[{n:'Caminar y correr',fmt:'Calienta 5 min caminando; 8 × (1 min trotando + 1,5 min andando)',items:[X('caminar-correr',1,'8 × 1 min corriendo',0,30)]},
+      {n:'Rodaje corto',fmt:'Trote muy suave; camina cuando lo necesites',items:[X('rodaje-run',1,'20 min suaves',0,20),X('progresivos',4,'80 m',60)]},
+      {n:'Caminar y correr largo',fmt:'6 × (3 min trotando + 1 min andando)',items:[X('caminar-correr',1,'6 × 3 min corriendo',0,30)]}]},
+{id:'run-10k',mod:'run',n:'Plan 10 km',lvl:'Intermedio',dias:4,min:50,d:'Series, tempo y tirada larga para bajar tu marca en 10 km.',
+ ses:[{n:'Series cortas',fmt:'Calienta 15 min y técnica; 10 × 400 m con 200 m trotando',items:[X('tecnica-carrera',1,'3 ejercicios × 30 m',0,5),X('series-cortas',10,'400 m',90)]},
+      {n:'Rodaje',items:[X('rodaje-run',1,'40 min suaves',0,40),X('progresivos',5,'100 m',60)]},
+      {n:'Tempo',fmt:'Calienta 15 min; 20 min a ritmo de umbral; suelta 10 min',items:[X('tempo-run',1,'20 min a umbral',0,45)]},
+      {n:'Tirada larga',items:[X('tirada-larga-run',1,'60–75 min muy suaves',0,70)]}]},
+{id:'run-21k',mod:'run',n:'Media maratón',lvl:'Avanzado',dias:5,min:60,d:'Cinco días: series largas, cuestas, tempo y tiradas de hasta 1 h 45 min.',
+ ses:[{n:'Series largas',fmt:'Calienta 15 min; 5 × 1.000 m con 2 min trotando',items:[X('series-largas',5,'1.000 m',120)]},
+      {n:'Rodaje',items:[X('rodaje-run',1,'45 min suaves',0,45)]},
+      {n:'Cuestas',fmt:'Calienta 15 min; 8 cuestas de 60 s, baja trotando',items:[X('cuestas-run',8,'60 s',90)]},
+      {n:'Tempo',fmt:'Calienta 15 min; 2 × 15 min a umbral con 3 min suaves',items:[X('tempo-run',1,'2 × 15 min a umbral',0,55)]},
+      {n:'Tirada larga',items:[X('tirada-larga-run',1,'1 h 30 – 1 h 45 muy suave',0,100)]}]},
+{id:'run-fuerza',mod:'run',n:'Fuerza y prevención para corredores',lvl:'Todos los niveles',dias:2,min:40,d:'Glúteo, gemelo y core fuertes para correr más y lesionarte menos.',
+ ses:[{n:'Fuerza',items:[X('sentadilla-bulgara',3,'10 por pierna',90),X('pm-unilateral',3,'8 por pierna',60),X('talon-unilateral',3,'15 por pierna',45),X('step-up',3,'10 por pierna',60),X('plancha-lateral',3,'30 s',30)]},
+      {n:'Glúteo y movilidad',items:[X('monster-walk',3,'15 pasos por lado',30),X('almeja',3,'15 por lado',30),X('zancada-lateral',3,'10 por lado',45),X('pantorrilla-estiramiento',2,'45 s por lado',15),X('estiramiento-flexor',2,'45 s por lado',15),X('foam-roller',1,'5 min',0)]}]}
 ];
-const MODS=[['gym','Gimnasio'],['cali','Calistenia'],['cf','CrossFit'],['casa','En casa']];
+const MODS=[['gym','Gimnasio'],['cali','Calistenia'],['cf','CrossFit'],['casa','En casa'],['bici','Ciclismo'],['run','Running']];
 
 </script>
 <script>
@@ -673,6 +744,8 @@ prog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 yo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.3-3.6 4.2-5.5 7.5-5.5s6.2 1.9 7.5 5.5"/></svg>',
 flame:'<svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="#ff6b3d"/><path d="M12 13c1 1.5 2 2.3 2 4a2 2 0 0 1-4 0c0-1.2.8-2 2-4z" fill="#ffb21e"/></svg>',
 shoe:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c0-3 1-8 3-9l3 4 5 1c3 .6 7 2 7 4v2H3z"/><path d="M3 18h18"/></svg>',
+bike:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 9h6l3.5 7.5M12 16.5 15 9M9 9l3 7.5M14.5 9l-1-3h-2.5"/></svg>',
+run:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.5" r="2"/><path d="M7 21l3.5-6 3 2.5V22M5 11.5l3.5-3 4 .8 2 3 3.5 1M10.5 15l2-5.7"/></svg>',
 dumb:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg>',
 play:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>',
 cam:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
@@ -690,7 +763,8 @@ const ring=(v,m,size,st,col)=>`<svg width="${size}" height="${size}">${arc(v,m,s
 const note=t=>`<div class="note">${I.warn}<span>${t}</span></div>`;
 const DISC='Todos los datos (calorías, macros, planes, rutinas y análisis con IA) son <b>aproximados y orientativos</b>. Consulta siempre antes a un profesional sanitario o deportivo.';
 const dietRow=(D,on,act)=>`<button class="diet ${on?'on':''}" data-a="${act}" data-v="${D.id}"><b>${D.n}</b><span class="tick">${on?I.ok:''}</span><p>${D.d}</p>${splitBar(D.m)}</button>`;
-const exThumb=(id,cls)=>{const s=exImg(id,sx());return s?`<img src="${s}" alt="" loading="lazy">`:`<span class="ph0 ${cls||''}">${I.dumb}</span>`};
+const exIc=id=>EX[id]&&EX[id].g==='bici'?I.bike:EX[id]&&EX[id].g==='running'?I.run:I.dumb;
+const exThumb=(id,cls)=>{const s=exImg(id,sx());return s?`<img src="${s}" alt="" loading="lazy">`:`<span class="ph0 ${cls||''} ${EX[id]&&EX[id].g==='bici'?'cb':EX[id]&&EX[id].g==='running'?'cr':''}">${exIc(id)}</span>`};
 
 /* ---------- Objetivos, rachas y logros ---------- */
 function goalsFor(d){const T=targets(),dd=S.days[d]||{entries:[]},t=tot(dd.entries||[]),st=dd.steps||0,w=dd.water||0,wk=S.workouts.filter(x=>x.d===d).length;
@@ -706,7 +780,8 @@ function stats(){const ds=Object.keys(S.days).sort();let best=0,run=0,prev=null,
  const cups=Object.values(wk).filter(n=>n>=5).length;
  const ws=[...S.weights].sort((a,b)=>a.d<b.d?-1:1);let lost=0;if(ws.length&&S.profile){const st=ws[0].kg,cu=ws[ws.length-1].kg;lost=S.profile.goal==='ganar'?cu-st:st-cu}
  let prs=0;{const ids=[...new Set(S.workouts.flatMap(w=>(w.log||[]).map(l=>l.e)))];for(const id of ids){let b=-1;for(const x of exHist(id)){const v=sm(x.sets).e1;if(b>=0&&v>b)prs++;b=Math.max(b,v)}}}
- return{prs,best:Math.max(best,streak()),perfect,okDays,stepMax,stepTot,wBest,pBest,cups,lost,workouts:S.workouts.length,fasts:(S.fast.hist||[]).filter(h=>(h.e-h.s)/3600e3>=h.goal).length,goalHit:S.profile&&S.profile.goal!=='mantener'&&ws.length?(S.profile.goal==='perder'?ws[ws.length-1].kg<=S.profile.goalWeight:ws[ws.length-1].kg>=S.profile.goalWeight):false}}
+ const kmBike=cardioTot(0,'bici').km,kmRun=cardioTot(0,'running').km;
+ return{kmBike,kmRun,prs,best:Math.max(best,streak()),perfect,okDays,stepMax,stepTot,wBest,pBest,cups,lost,workouts:S.workouts.length,fasts:(S.fast.hist||[]).filter(h=>(h.e-h.s)/3600e3>=h.goal).length,goalHit:S.profile&&S.profile.goal!=='mantener'&&ws.length?(S.profile.goal==='perder'?ws[ws.length-1].kg<=S.profile.goalWeight:ws[ws.length-1].kg>=S.profile.goalWeight):false}}
 const ACH=[
 ['racha3','Racha de 3 días','3 días seguidos cumpliendo tus objetivos','b',s=>[s.best,3]],['racha7','Semana en racha','7 días seguidos','s',s=>[s.best,7]],['racha30','Mes imparable','30 días seguidos','g',s=>[s.best,30]],
 ['perf1','Día perfecto','Los 5 objetivos en un mismo día','b',s=>[s.perfect,1]],['perf7','7 días perfectos','Suma 7 días perfectos','s',s=>[s.perfect,7]],['perf30','30 días perfectos','Suma 30 días perfectos','g',s=>[s.perfect,30]],
@@ -716,6 +791,8 @@ const ACH=[
 ['agua7','Bien hidratado','7 días seguidos bebiendo 2 L','s',s=>[s.wBest,7]],['prot7','Proteína al día','7 días seguidos cumpliendo la proteína','s',s=>[s.pBest,7]],
 ['ayuno1','Primer ayuno','Completa un ayuno','b',s=>[s.fasts,1]],['ayuno10','10 ayunos','Ayunos completados','s',s=>[s.fasts,10]],
 ['kg1','Primer kilo','1 kg hacia tu objetivo','b',s=>[R1(Math.max(0,s.lost)),1]],['meta','Objetivo cumplido','Llega a tu peso objetivo','g',s=>[s.goalHit?1:0,1]],
+['bike100','100 km en bici','Kilómetros acumulados en bici','b',s=>[R(s.kmBike),100]],['bike1000','1.000 km en bici','Kilómetros acumulados en bici','g',s=>[R(s.kmBike),1000]],
+['run42','Una maratón','42 km corriendo acumulados','b',s=>[R(s.kmRun),42]],['run500','500 km corriendo','Kilómetros acumulados corriendo','g',s=>[R(s.kmRun),500]],
 ['pr1','Primer récord','Supera tu mejor marca en un ejercicio','b',s=>[s.prs,1]],['pr10','10 récords','Récords personales superados','s',s=>[s.prs,10]],['pr50','50 récords','Récords personales superados','g',s=>[s.prs,50]],
 ['copa1','Semana de campeón','5 de 7 días cumplidos en una semana','c',s=>[s.cups,1]],['copa4','Mes de campeón','4 semanas de campeón','c',s=>[s.cups,4]],['copa12','Leyenda','12 semanas de campeón','c',s=>[s.cups,12]]];
 function checkAch(){if(!S.profile)return;const s=stats();let nw=[];for(const a of ACH){const [c,t]=a[4](s);if(c>=t&&!S.medals[a[0]]){S.medals[a[0]]=today();nw.push(a[0])}}if(nw.length){U.cel=U.cel.concat(nw);save('medals')}}
@@ -764,7 +841,7 @@ function viewHome(){const P=S.profile,T=targets(),d=today(),dd=day(d),t=tot(dd.e
   <div class="sbtn"><button data-a="steps" data-v="500">+500</button><button data-a="steps" data-v="1000">+1.000</button><button data-a="steps" data-v="2500">+2.500</button><button data-a="steps-edit">Editar</button></div></div></div>
   ${U.stepEdit?`<form id="stform" class="gin" style="margin-top:12px"><input id="st-in" type="number" inputmode="numeric" value="${st}" style="font-size:18px;min-height:48px" aria-label="Pasos de hoy"><button class="btn" type="submit">Guardar</button></form>`:''}
   <p class="cs" style="margin:10px 0 0">${NATIVE?'Contados por el sensor de tu móvil desde que abriste Pulso hoy. Los botones suman pasos extra.':'En la app de Android se cuentan solos con el sensor del móvil.'}</p></section>
- <section class="card"><button class="go" data-a="${prog?'open-prog':'tab'}" data-v="${prog?prog.id:'train'}"><span class="ic" style="background:rgb(255 107 61/.14);color:var(--o)">${I.dumb}</span><span class="tx"><span class="cs">${doneToday?'Entreno de hoy completado':'Próximo entreno'}</span><b style="display:block;font-size:17px">${prog?esc(nextS.n)+' · '+esc(prog.n):'Elige una rutina'}</b><span class="cs">${prog?prog.min+' min · '+nextS.items.length+' ejercicios':'Gimnasio, calistenia, CrossFit o en casa'}</span></span><span class="ar">${I.r}</span></button></section>
+ <section class="card"><button class="go" data-a="${prog?'open-prog':'tab'}" data-v="${prog?prog.id:'train'}"><span class="ic" style="background:rgb(255 107 61/.14);color:var(--o)">${I.dumb}</span><span class="tx"><span class="cs">${doneToday?'Entreno de hoy completado':'Próximo entreno'}</span><b style="display:block;font-size:17px">${prog?esc(nextS.n)+' · '+esc(prog.n):'Elige una rutina'}</b><span class="cs">${prog?prog.min+' min · '+nextS.items.length+' ejercicios':'Gimnasio, calistenia, CrossFit, casa, bici o running'}</span></span><span class="ar">${I.r}</span></button></section>
  <section class="card"><div class="row"><div class="ct">Agua</div><span class="mute num">${(dd.water*0.25).toLocaleString('es-ES')} / 2 L</span></div><div class="water">${Array.from({length:8},(_,i)=>`<button class="${i<dd.water?'on':''}" data-a="water" data-d="${d}" data-v="${i+1}" aria-label="${i+1} vasos">${I.drop}</button>`).join('')}</div></section>
  ${note(DISC)}</div><button class="fab" data-a="open-add" data-v="${['desayuno','comida','merienda','cena'][Math.min(3,Math.max(0,Math.floor((new Date().getHours()-6)/4)))]}" aria-label="Añadir comida">${I.plus}</button>`}
 
@@ -797,9 +874,9 @@ function ayuno(){const F=S.fast,on=!!F.start,goal=F.mode*3600e3,el=on?Date.now()
 
 /* ---------- Entreno ---------- */
 function viewTrain(){if(U.pickEx&&(U.wk||U.pickFor))return`<div class="ph"><button class="chip" data-a="free-cancel">${I.l} Volver</button><h1 style="margin-top:12px">Elige un ejercicio</h1><p>Tócalo para añadirlo ${U.pickFor?'a la sesión':'a tu entreno'}.</p></div><div class="wrap">${library()}</div>`;if(U.wk)return player();if(U.edit)return editor();if(U.progOpen&&progById(U.progOpen))return progDetail(progById(U.progOpen));const sub=U.tsub;
- return`<div class="ph"><h1>Entreno</h1><p>Rutinas de gimnasio, calistenia, CrossFit y en casa.</p></div><div class="wrap"><div class="seg">${[['rutinas','Rutinas'],['ejercicios','Ejercicios'],['historial','Historial']].map(s=>`<button class="${sub===s[0]?'on':''}" data-a="tsub" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>${sub==='rutinas'?rutinas():sub==='ejercicios'?library():historial()}</div>`}
+ return`<div class="ph"><h1>Entreno</h1><p>Gimnasio, calistenia, CrossFit, casa, ciclismo y running.</p></div><div class="wrap"><div class="seg">${[['rutinas','Rutinas'],['ejercicios','Ejercicios'],['historial','Historial']].map(s=>`<button class="${sub===s[0]?'on':''}" data-a="tsub" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>${sub==='rutinas'?rutinas():sub==='ejercicios'?library():historial()}</div>`}
 function progCard(p){const P=S.profile;const ids=[...new Set(p.ses.flatMap(s=>s.items.map(i=>i.e)))].slice(0,5);return`<button class="card prog" data-a="open-prog" data-v="${p.id}"><div class="row"><span class="badge">${p.lvl}</span>${P.prog===p.id?'<span class="badge" style="background:rgb(43 224 126/.15);color:var(--g)">Tu rutina</span>':''}</div><div><h3 style="font-size:19px">${p.n}</h3><div class="cs">${p.dias} días/semana · ${p.min} min · ${p.ses.length} sesiones</div></div><p class="sm mute" style="margin:0">${p.d}</p><div class="thumbs">${ids.map(id=>exThumb(id)).join('')}</div></button>`}
-function rutinas(){const P=S.profile;return`<button class="card go" data-a="free-start"><span class="ic" style="background:rgb(43 224 126/.14);color:var(--g)">${I.plus}</span><span class="tx"><b style="display:block;font-size:17px">Entreno libre</b><span class="cs">Elige tus ejercicios y apunta series, reps y kilos</span></span><span class="ar">${I.r}</span></button><div class="row" style="margin-top:4px"><div class="ct">Mis rutinas</div><button class="chip" data-a="prog-new">+ Crear rutina</button></div>${(S.progs||[]).length?S.progs.map(progCard).join(''):'<p class="cs" style="margin:0">Crea una desde cero o pulsa “Personalizar” en cualquier rutina para adaptarla.</p>'}<div class="ct" style="margin-top:6px">Rutinas de Pulso</div><div class="chips">${MODS.map(m=>`<button class="chip ${U.mod===m[0]?'on':''}" data-a="mod" data-v="${m[0]}">${m[1]}</button>`).join('')}</div>`+
+function rutinas(){const P=S.profile;return`<button class="card go" data-a="free-start"><span class="ic" style="background:rgb(43 224 126/.14);color:var(--g)">${I.plus}</span><span class="tx"><b style="display:block;font-size:17px">Entreno libre</b><span class="cs">Elige tus ejercicios y apunta series, reps y kilos</span></span><span class="ar">${I.r}</span></button>${impBtn()}<div class="row" style="margin-top:4px"><div class="ct">Mis rutinas</div><button class="chip" data-a="prog-new">+ Crear rutina</button></div>${(S.progs||[]).length?S.progs.map(progCard).join(''):'<p class="cs" style="margin:0">Crea una desde cero o pulsa “Personalizar” en cualquier rutina para adaptarla.</p>'}<div class="ct" style="margin-top:6px">Rutinas de Pulso</div><div class="chips">${MODS.map(m=>`<button class="chip ${U.mod===m[0]?'on':''}" data-a="mod" data-v="${m[0]}">${m[1]}</button>`).join('')}</div>`+
  PROGS.filter(p=>p.mod===U.mod).map(progCard).join('')+note('Calienta 5–10 minutos antes de entrenar y empieza con poco peso. Si tienes una lesión o dudas con la técnica, consulta a un entrenador o fisioterapeuta.')}
 function progDetail(p){const P=S.profile,mine=P.prog===p.id;return`<div class="ph"><button class="chip" data-a="close-prog" style="margin-bottom:12px">${I.l} Rutinas</button><h1>${p.n}</h1><p>${p.lvl} · ${p.dias} días/semana · ${p.min} min</p></div><div class="wrap">
  <p style="margin:0" class="mute">${p.d}</p><div class="acts" style="margin:0"><button class="btn ${mine?'ghost':''}" data-a="pick-prog" data-v="${p.id}">${mine?'Es tu rutina actual':'Elegir como mi rutina'}</button><button class="btn line" data-a="${p.own?'prog-edit':'prog-copy'}" data-v="${p.id}">${p.own?'Editar':'Personalizar'}</button></div>
@@ -810,8 +887,8 @@ function library(){const q=norm(U.exq||'');const list=Object.values(EX).filter(e
  return`<input id="exq" type="search" placeholder="Buscar ejercicio" value="${esc(U.exq||'')}" autocomplete="off"><div class="chips">${[['todos','Todos']].concat(Object.entries(GRP)).map(g=>`<button class="chip ${U.grp===g[0]?'on':''}" data-a="grp" data-v="${g[0]}">${g[1]}</button>`).join('')}</div>
  <div class="exl" id="exl">${exCards(list)}</div>`}
 const exCards=list=>list.length?list.map(e=>`<button class="exc" data-a="ex" data-v="${e.id}"><div class="im" style="position:relative">${exThumb(e.id)}${exVid(e.id,sx())?`<span class="vb">${I.play}</span>`:''}</div><div class="t">${esc(e.n)}<span>${GRP[e.g]} · ${esc(e.eq)}</span></div></button>`).join(''):'<p class="empty">No hay ejercicios con ese nombre.</p>';
-function historial(){const ws=[...S.workouts].reverse();if(!ws.length)return`<div class="card"><p class="empty" style="margin:0">Aún no has completado ningún entreno. Elige una rutina y pulsa “Empezar”.</p></div>`;
- return`<section class="card"><div class="grid2"><div class="stat"><span>Entrenos</span><b class="num">${ws.length}</b></div><div class="stat"><span>Esta semana</span><b class="num">${ws.filter(w=>w.d>=addDays(today(),-6)).length}</b></div></div>${ws.slice(0,15).map(w=>`<div class="it"><span class="nm"><b>${esc(w.ses)}</b><span>${esc(w.pn)} · ${dlabel(w.d)}</span></span><span class="mute sm num">${w.min} min · ${w.sets} series${w.log&&w.log.some(l=>l.sets.some(x=>x.kg))?' · '+kgf(w.log.reduce((a,l)=>a+sm(l.sets).vol,0))+' kg':''}</span><button class="x" data-a="wkdel" data-v="${w.id}" aria-label="Borrar">${I.x}</button></div>`).join('')}</section>`}
+function historial(){const ws=[...S.workouts].reverse().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0);if(!ws.length)return`<div class="card"><p class="empty" style="margin:0">Aún no has completado ningún entreno. Elige una rutina y pulsa “Empezar”.</p></div>`;
+ const cb=cardioTot(7,'bici'),cr=cardioTot(7,'running'),anyC=ws.some(w=>wkKm(w)>0||(w.log||[]).some(l=>isCardio(l.e)));return impBtn()+`<section class="card"><div class="grid2"><div class="stat"><span>Entrenos</span><b class="num">${ws.length}</b></div><div class="stat"><span>Esta semana</span><b class="num">${ws.filter(w=>w.d>=addDays(today(),-6)).length}</b></div>${anyC?`<div class="stat"><span>Bici · 7 días</span><b class="num">${kgf(cb.km)} km</b></div><div class="stat"><span>Running · 7 días</span><b class="num">${kgf(cr.km)} km</b></div>`:''}</div>${ws.slice(0,15).map(w=>`<div class="it"><span class="nm"><b>${esc(w.ses)}</b><span>${esc(w.pn)} · ${dlabel(w.d)}</span></span><span class="mute sm num">${w.min} min · ${wkKm(w)?kgf(wkKm(w))+' km':w.sets+' series'}${w.log&&w.log.some(l=>l.sets.some(x=>x.kg))?' · '+kgf(w.log.reduce((a,l)=>a+sm(l.sets).vol,0))+' kg':''}</span><button class="x" data-a="wkdel" data-v="${w.id}" aria-label="Borrar">${I.x}</button></div>`).join('')}</section>`}
 
 /* ---------- Editor de rutinas ---------- */
 function editor(){const p=progById(U.edit);if(!p){U.edit=null;return rutinas()}
@@ -854,6 +931,13 @@ const e1=st=>st.kg>0?st.kg*(1+st.r/30):st.r;
 const tgtNum=r=>{const m=String(r).match(/\d+/g);return m?Math.max(...m.map(Number)):0};
 const isTime=r=>/\bs\b|seg/.test(String(r));
 const kgf=v=>(Math.round(v*10)/10).toLocaleString('es-ES');
+const isCardio=id=>!!EX[id]&&(EX[id].g==='bici'||EX[id].g==='running');
+const isRun=id=>!!EX[id]&&EX[id].g==='running';
+function paceTxt(id,min,km){if(!(km>0&&min>0))return'';if(!isRun(id))return kgf(km/(min/60))+' km/h';let p=min/km,m=Math.floor(p),sc=Math.round((p-m)*60);if(sc===60){m++;sc=0}return m+':'+String(sc).padStart(2,'0')+' min/km'}
+const cTxt=(id,x)=>[x.min?R(x.min)+' min':'',x.km?kgf(x.km)+' km':'',x.up?'+'+R(x.up)+' m':'',paceTxt(id,x.min,x.km)].filter(Boolean).join(' · ');
+function cardioTot(days,g){let km=0,min=0,n=0;const from=days?addDays(today(),-(days-1)):'';for(const w of S.workouts)if(w.d>=from){let hit=0;for(const l of (w.log||[]))if(EX[l.e]&&EX[l.e].g===g)for(const x of l.sets){km+=x.km||0;min+=x.min||0;hit=1}n+=hit}return{km,min,n}}
+const wkKm=w=>(w.log||[]).reduce((a,l)=>a+l.sets.reduce((b,x)=>b+(x.km||0),0),0);
+function cLast(id){const h=exHist(id);return h.length?h[h.length-1]:null}
 function exHist(id){const out=[];for(const w of S.workouts)for(const l of (w.log||[]))if(l.e===id&&l.sets.length)out.push({d:w.d,sets:l.sets});return out.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
 function sm(sets){return{top:Math.max(0,...sets.map(x=>x.kg||0)),e1:Math.max(0,...sets.map(e1)),vol:sets.reduce((a,x)=>a+(x.r||0)*(x.kg||0),0),reps:sets.reduce((a,x)=>a+(x.r||0),0)}}
 function suggest(it){const h=exHist(it.e);if(!h.length)return null;const last=h[h.length-1],m=sm(last.sets),t=tgtNum(it.r)||Math.max(...last.sets.map(x=>x.r)),e=EX[it.e];
@@ -867,10 +951,11 @@ function player(){const W=U.wk,s=wkSes(W),el=Date.now()-W.t0,tot=s.items.reduce(
  return`<div class="ph"><div class="row"><button class="chip" data-a="wk-cancel">Salir</button><span class="badge num" id="wk-clock">${cap?(el<cap?'Quedan '+fm(cap-el):'Tiempo cumplido'):fm(el)}</span></div><h1 style="margin-top:12px">${esc(s.n)}</h1><p>${W.free?'Añade ejercicios y apunta tus series':esc(wkName(W))+(s.fmt?' · '+esc(s.fmt):'')}</p>
  <div class="bar" style="margin-top:12px"><i style="width:${tot?dn/tot*100:0}%;background:var(--g)"></i></div><p class="cs num">${dn} de ${tot} series</p></div><div class="wrap">
  ${s.items.length?'':`<div class="card"><p class="empty" style="margin:0">Añade el primer ejercicio de tu entreno libre.</p></div>`}
- ${s.items.map((it,ii)=>{const e=EX[it.e],sg=suggest(it),n=W.n[it.k]||it.s,tm=isTime(it.r);return`<section class="card"><div class="si" style="border:0;padding:0"><button class="im" data-a="ex" data-v="${it.e}" aria-label="Ver ${esc(e.n)}">${exThumb(it.e)}</button><span><b>${esc(e.n)}</b><span>${it.s>1?it.s+' series × ':''}${esc(it.r)}${it.d?' · descanso '+it.d+' s':''}</span><br>${exVid(it.e,sx())?`<button class="vid on" data-a="ex" data-v="${it.e}">${I.play}Ver vídeo</button>`:`<span class="vid">${I.play}Vídeo próximamente</span>`}</span></div>
+ ${s.items.map((it,ii)=>{const e=EX[it.e],cd=isCardio(it.e),sg=cd?null:suggest(it),cl=cd?cLast(it.e):null,n=W.n[it.k]||it.s,tm=isTime(it.r);return`<section class="card"><div class="si" style="border:0;padding:0"><button class="im" data-a="ex" data-v="${it.e}" aria-label="Ver ${esc(e.n)}">${exThumb(it.e)}</button><span><b>${esc(e.n)}</b><span>${it.s>1?it.s+' series × ':''}${esc(it.r)}${it.d?' · descanso '+it.d+' s':''}</span>${cd?'':`<br>${exVid(it.e,sx())?`<button class="vid on" data-a="ex" data-v="${it.e}">${I.play}Ver vídeo</button>`:`<span class="vid">${I.play}Vídeo próximamente</span>`}`}</span></div>
   ${sg?`<div class="sug"><span>Última vez (${dlabel(sg.last.d).toLowerCase()}): <b class="num">${esc(lastTxt(sg.last))}</b></span><span class="num">${esc(sg.txt)}</span></div>`:''}
-  <div class="sr sh"><span>Serie</span><span>${tm?'Seg':'Reps'}</span><span>Kg</span><span></span></div>
-  ${Array.from({length:n},(_,k)=>{const key=it.k+'-'+k,v=W.vals[key]||{},pr=sg&&sg.last.sets[k],dr=v.r??(pr&&!sg?pr.r:(sg?sg.reps:tgtNum(it.r)||'')),dk=v.kg??(sg&&sg.kg?sg.kg:'');return`<div class="sr ${W.done[key]?'ok':''}"><b>${k+1}</b><input type="number" inputmode="numeric" data-wr="${key}" data-f="r" value="${dr}" aria-label="${tm?'Segundos':'Repeticiones'} serie ${k+1}"><input type="number" inputmode="decimal" step="0.5" data-wr="${key}" data-f="kg" value="${dk}" placeholder="—" aria-label="Kilos serie ${k+1}"><button class="ckb" data-a="set" data-i="${it.k}" data-k="${k}" data-d="${it.d}" aria-label="Serie ${k+1} hecha">${I.ok}</button></div>`}).join('')}
+  ${cl?`<div class="sug"><span>Última vez (${dlabel(cl.d).toLowerCase()}): <b class="num">${esc(cl.sets.map(x=>cTxt(it.e,x)).filter(Boolean).join(' / ')||'sin datos')}</b></span></div>`:''}
+  <div class="sr sh"><span>${cd?(n>1?'Serie':'Total'):'Serie'}</span><span>${cd?'Min':tm?'Seg':'Reps'}</span><span>${cd?'Km':'Kg'}</span><span></span></div>
+  ${Array.from({length:n},(_,k)=>{const key=it.k+'-'+k,v=W.vals[key]||{},pr=sg&&sg.last.sets[k],dr=v.r??(cd?(n===1&&it.m?it.m:''):pr&&!sg?pr.r:(sg?sg.reps:tgtNum(it.r)||'')),dk=v.kg??(sg&&sg.kg?sg.kg:'');return`<div class="sr ${W.done[key]?'ok':''}"><b>${k+1}</b><input type="number" inputmode="numeric" data-wr="${key}" data-f="r" value="${dr}" placeholder="${cd?'—':''}" aria-label="${cd?'Minutos':tm?'Segundos':'Repeticiones'} serie ${k+1}"><input type="number" inputmode="decimal" step="${cd?'0.01':'0.5'}" data-wr="${key}" data-f="kg" value="${dk}" placeholder="—" aria-label="${cd?'Kilómetros':'Kilos'} serie ${k+1}"><button class="ckb" data-a="set" data-i="${it.k}" data-k="${k}" data-d="${it.d}"${cd?' data-c="1"':''} aria-label="Serie ${k+1} hecha">${I.ok}</button></div>`}).join('')}
   <div class="acts" style="margin-top:8px"><button class="btn line" data-a="set-add" data-v="${it.k}">+ Serie</button>${n>1?`<button class="btn line" data-a="set-rm" data-v="${it.k}">− Serie</button>`:''}<button class="btn line" data-a="wk-rm" data-v="${it.k}" aria-label="Quitar ${esc(e.n)} del entreno">Quitar</button></div>
   <p class="cs" style="margin:8px 0 0">${esc(e.tip)}</p></section>`}).join('')}
  <button class="btn ghost full" data-a="free-pick">+ Añadir ejercicio</button>
@@ -879,7 +964,7 @@ function player(){const W=U.wk,s=wkSes(W),el=Date.now()-W.t0,tot=s.items.reduce(
 
 /* ---------- Progreso ---------- */
 function viewProg(){const sub=U.psub;return`<div class="ph"><h1>Progreso</h1></div><div class="wrap"><div class="seg">${[['metricas','Métricas'],['fuerza','Fuerza'],['logros','Logros']].map(s=>`<button class="${sub===s[0]?'on':''}" data-a="psub" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>${sub==='metricas'?metricas():sub==='fuerza'?fuerza():logros()}</div>`}
-function fuerza(){const ids=[...new Set(S.workouts.flatMap(w=>(w.log||[]).map(l=>l.e)))].filter(id=>EX[id]);
+function fuerza(){const ids=[...new Set(S.workouts.flatMap(w=>(w.log||[]).map(l=>l.e)))].filter(id=>EX[id]&&!isCardio(id));
  if(!ids.length)return`<div class="card"><div class="ct">Tu progresión aparecerá aquí</div><p class="cs" style="margin:6px 0 12px">Durante un entreno apunta las repeticiones y los kilos de cada serie. Pulso te recordará lo que hiciste la última vez, te sugerirá cuándo subir peso y te mostrará tu evolución semana a semana.</p><button class="btn full" data-a="tab" data-v="train">Ir a Entreno</button></div>`;
  const rows=ids.map(id=>{const h=exHist(id),last=h[h.length-1],m0=sm(h[0].sets),m1=sm(last.sets),best=Math.max(...h.map(x=>sm(x.sets).e1));const bw=!(m1.top>0);const ch=m0.e1?((m1.e1-m0.e1)/m0.e1*100):0;return{id,h,last,m1,best,bw,ch}}).sort((a,b)=>a.last.d<b.last.d?1:-1);
  const s=stats();return`<section class="card"><div class="grid2"><div class="stat"><span>Ejercicios con registro</span><b class="num">${ids.length}</b></div><div class="stat"><span>Récords personales</span><b class="num">${s.prs}</b></div></div><p class="cs" style="margin:12px 0 0">El 1RM estimado calcula el peso máximo que podrías levantar una vez a partir de tus series (fórmula de Epley). Es orientativo: no intentes comprobarlo sin supervisión.</p></section>
@@ -939,7 +1024,7 @@ function viewYo(){const P=S.profile,T=targets();return`<div class="ph"><h1>${P.n
 /* ---------- Hojas ---------- */
 function exSheet(id){const e=EX[id],has2=e.img.length>1,s=U.exSx||(e.img.includes(sx())?sx():e.img[0]),src=e.img.length?'ex/'+id+'-'+s+'.webp':null;
  return`<div class="row" style="margin-bottom:10px"><h2 style="font-size:21px">${esc(e.n)}</h2><button class="x" data-a="close" aria-label="Cerrar">${I.x}</button></div>
- <div class="bigimg">${exVid(id,s)?`<video src="${exVid(id,s)}" ${src?`poster="${src}"`:''} autoplay loop muted playsinline aria-label="Vídeo de ${esc(e.n)}"></video>`:src?`<img src="${src}" alt="Ilustración de ${esc(e.n)}">`:`<div style="text-align:center;color:#7c868c">${I.dumb}<p style="margin:6px 0 0;font-size:14px">Ilustración en preparación</p></div>`}</div>
+ <div class="bigimg">${exVid(id,s)?`<video src="${exVid(id,s)}" ${src?`poster="${src}"`:''} autoplay loop muted playsinline aria-label="Vídeo de ${esc(e.n)}"></video>`:src?`<img src="${src}" alt="Ilustración de ${esc(e.n)}">`:`<div style="text-align:center;color:#7c868c">${exIc(id)}<p style="margin:6px 0 0;font-size:14px">${isCardio(id)?(isRun(id)?'Sesión de carrera':'Sesión de bici'):'Ilustración en preparación'}</p></div>`}</div>
  ${has2?`<div class="seg" style="margin-top:10px"><button class="${s==='m'?'on':''}" data-a="exsx" data-v="m">Chica</button><button class="${s==='h'?'on':''}" data-a="exsx" data-v="h">Chico</button></div>`:''}
  <div class="chips" style="margin-top:12px"><span class="badge">${GRP[e.g]}</span><span class="badge">${esc(e.eq)}</span></div>
  <p style="margin:12px 0 0"><b>Técnica:</b> ${esc(e.tip)}</p>
@@ -948,6 +1033,7 @@ function sheet(){const s=U.sheet;if(!s)return'';let b='';
  if(s.type==='ex')b=exSheet(s.id);
  else if(s.type==='prog')b=exProgSheet(s.id);
  else if(s.type==='swap')b=swapSheet();
+ else if(s.type==='imp')b=impSheet();
  else if(s.sel){const f=food(s.sel),m=mk(f,s.g||0),D=diet(),bad=f.cat!=='own'&&!D.ok(f);
   b=`<div style="display:grid;gap:12px"><div class="row"><button class="x" data-a="back" aria-label="Volver">${I.l}</button><div style="flex:1"><h2 style="font-size:20px">${esc(f.n)}</h2><div class="cs num">${R(f.k)} kcal por 100 g${bad?`<span class="tag">No encaja con dieta ${esc(D.n.toLowerCase())}</span>`:''}</div></div></div>
   <div class="gin"><button data-a="g-step" data-v="-10" aria-label="Menos">−</button><input id="g-in" type="number" inputmode="decimal" value="${s.g}" aria-label="Gramos"><button data-a="g-step" data-v="10" aria-label="Más">+</button></div>
@@ -1002,10 +1088,32 @@ async function coach(){const c=U.coach;c.q=(document.getElementById('coach-q')||
 Usuario: ${P.sex==='h'?'hombre':'mujer'}, ${P.age} años, ${P.height} cm, ${P.weight} kg, objetivo ${P.goal}${P.goal!=='mantener'?' hasta '+P.goalWeight+' kg':''}. Dieta: ${D.n}. Objetivo diario: ${T.kcal} kcal, ${T.c} g carbos, ${T.p} g proteína, ${T.f} g grasa. Hoy lleva: ${R(t.k)} kcal, ${R(t.c)} g carbos, ${R(t.p)} g proteína, ${R(t.f)} g grasa.
 Pregunta: ${c.q.trim()}`;
  try{c.a=await aiText(prompt,{onText:({text})=>{c.a=text;const el=document.getElementById('coach-a');if(el){el.className='answer';el.textContent=text}}})}catch(e){c.a=e&&e.code==='rate_limited'?'Demasiadas preguntas seguidas. Espera un momento.':'No he podido responder ahora mismo. Inténtalo otra vez.'}c.busy=false;render()}
+/* ---------- Importar GPX / TCX ---------- */
+function impBtn(){return`<label class="card go" for="gpx-f" style="cursor:pointer"><span class="ic" style="background:rgb(76 154 255/.14);color:#4c9aff">${I.bike}</span><span class="tx"><b style="display:block;font-size:17px">Importar salida o carrera</b><span class="cs">Archivo GPX o TCX de Strava, Garmin, Wahoo, Komoot…</span></span><span class="ar">${I.r}</span><input id="gpx-f" type="file" hidden></label>`}
+function gainOf(arr){let up=0,b=NaN;for(const v of arr){if(isNaN(v))continue;if(isNaN(b)){b=v;continue}if(v-b>=3){up+=v-b;b=v}else if(b-v>=3)b=v}return up}
+function hav(a,b){const r=Math.PI/180,dl=(b.la-a.la)*r,dn=(b.lo-a.lo)*r,h=Math.sin(dl/2)**2+Math.cos(a.la*r)*Math.cos(b.la*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(h)))}
+function parseAct(txt){let x;try{x=new DOMParser().parseFromString(txt,'application/xml')}catch(e){return null}if(!x||x.getElementsByTagName('parsererror').length)return null;
+ const tx=n=>{const e=x.getElementsByTagName(n)[0];return e?e.textContent.trim():''},kid=(el,n)=>{const e=[...el.children].find(c=>c.localName===n);return e?e.textContent.trim():''};
+ let km=0,min=0,up=0,t0=NaN,sport='',name='';const pts=[...x.getElementsByTagName('trkpt')];
+ if(pts.length){const P=pts.map(p=>({la:+p.getAttribute('lat'),lo:+p.getAttribute('lon'),t:Date.parse(kid(p,'time')),el:parseFloat(kid(p,'ele'))})).filter(p=>!isNaN(p.la)&&!isNaN(p.lo));
+  for(let i=1;i<P.length;i++)km+=hav(P[i-1],P[i]);up=gainOf(P.map(p=>p.el));const ts=P.map(p=>p.t).filter(n=>!isNaN(n));if(ts.length>1){t0=ts[0];min=(ts[ts.length-1]-ts[0])/60e3}sport=tx('type');name=tx('name')}
+ else{const act=x.getElementsByTagName('Activity')[0];if(!act)return null;sport=act.getAttribute('Sport')||'';const laps=[...x.getElementsByTagName('Lap')];let sec=0,m=0;for(const l of laps){sec+=+kid(l,'TotalTimeSeconds')||0;m+=+kid(l,'DistanceMeters')||0}
+  km=m/1000;min=sec/60;t0=Date.parse(tx('Id'));if(isNaN(t0)&&laps[0])t0=Date.parse(laps[0].getAttribute('StartTime'));up=gainOf([...x.getElementsByTagName('AltitudeMeters')].map(e=>parseFloat(e.textContent)));name=tx('Notes')}
+ if(!(km>0.05||min>1))return null;const sp=(sport+' '+name).toLowerCase(),kmh=min>0?km/(min/60):0;
+ const kind=/mountain|mtb|btt|gravel/.test(sp)?'mtb':/run|carrera|correr|trail/.test(sp)||sport==='9'?'run':/bik|cycl|ride|ciclis|bici/.test(sp)||sport==='1'?'road':kmh>14?'road':'run';
+ return{km:Math.round(km*100)/100,min:Math.round(min*10)/10,up:Math.round(up),d:isNaN(t0)?today():ymd(new Date(t0)),name:name.slice(0,60),kind}}
+const IMPK={road:['ruta-carretera','Carretera'],mtb:['mtb-ruta','Montaña'],run:['carrera-libre','Running']};
+function impSheet(){const a=U.sheet.a,e=IMPK[a.kind][0];return`<div class="row" style="margin-bottom:12px"><h2 style="font-size:21px">Importar actividad</h2><button class="x" data-a="close" aria-label="Cerrar">${I.x}</button></div>
+ <div class="grid2"><div class="stat"><span>Distancia</span><b class="num">${kgf(a.km)} km</b></div><div class="stat"><span>Tiempo</span><b class="num">${Math.floor(R(a.min)/60)} h ${String(R(a.min)%60).padStart(2,'0')} min</b></div><div class="stat"><span>${isRun(e)?'Ritmo':'Velocidad media'}</span><b class="num">${paceTxt(e,a.min,a.km)||'—'}</b></div><div class="stat"><span>Desnivel</span><b class="num">+${a.up} m</b></div></div>
+ <p class="cs" style="margin:10px 0 0">${dlabel(a.d)}${a.min?'':' · el archivo no tiene horas: escribe el tiempo a mano desde el historial si lo necesitas'}</p>
+ <label class="lbl">Tipo</label><div class="seg">${Object.entries(IMPK).map(([k,v])=>`<button data-a="imp-k" data-v="${k}" class="${a.kind===k?'on':''}">${v[1]}</button>`).join('')}</div>
+ <label class="lbl" for="imp-n">Nombre</label><input id="imp-n" value="${esc(a.name)}" placeholder="${esc(EX[e].n)}">
+ <button class="btn full" style="margin-top:14px" data-a="imp-save">Guardar en mi historial</button>${a.dup?`<p class="cs" style="margin:8px 0 0;color:var(--o)">Parece que ya importaste esta actividad.</p>`:''}</div>`}
+function impSave(){const a=U.sheet.a,e=IMPK[a.kind][0],n=(document.getElementById('imp-n')||{}).value||'';S.workouts.push({id:uid(),d:a.d,prog:'import',pn:'Importada',ses:n.trim()||EX[e].n,min:Math.max(1,R(a.min)),sets:1,log:[{e,sets:[{r:0,kg:0,min:a.min,km:a.km,up:a.up}]}]});save('workouts');U.sheet=null;U.tab='train';U.tsub='historial';U.wk=null;U.progOpen=null;render();window.scrollTo(0,0);toast('Actividad guardada: '+kgf(a.km)+' km')}
 function finishWk(){const W=U.wk,s=wkSes(W),sets=Object.keys(W.done).length;if(!sets){toast('Marca al menos una serie para guardar el entreno');return}
- const log=s.items.map(it=>({e:it.e,sets:Array.from({length:W.n[it.k]||it.s},(_,k)=>k).filter(k=>W.done[it.k+'-'+k]).map(k=>{const v=W.vals[it.k+'-'+k]||{};return{r:+v.r||0,kg:+v.kg||0}})})).filter(l=>l.sets.length);
+ const log=s.items.map(it=>({e:it.e,sets:Array.from({length:W.n[it.k]||it.s},(_,k)=>k).filter(k=>W.done[it.k+'-'+k]).map(k=>{const v=W.vals[it.k+'-'+k]||{};return isCardio(it.e)?{r:0,kg:0,min:+v.r||0,km:+v.kg||0}:{r:+v.r||0,kg:+v.kg||0}})})).filter(l=>l.sets.length);
  const newPR=log.filter(l=>{const h=exHist(l.e);if(!h.length)return false;return sm(l.sets).e1>Math.max(...h.map(x=>sm(x.sets).e1))}).map(l=>EX[l.e].n);
- S.workouts.push({id:uid(),d:today(),prog:W.free?'libre':W.p,pn:wkName(W),ses:s.n,min:Math.max(1,R((Date.now()-W.t0)/60e3)),sets,log});save('workouts');U.wk=null;U.progOpen=null;U.pickEx=false;U.tab='home';render();window.scrollTo(0,0);toast(newPR.length?'¡Nuevo récord en '+newPR.slice(0,2).join(' y ')+(newPR.length>2?' y más':'')+'!':'¡Entreno guardado!')}
+ S.workouts.push({id:uid(),d:today(),prog:W.free?'libre':W.p,pn:wkName(W),ses:s.n,min:Math.max(1,R((Date.now()-W.t0)/60e3),R(log.reduce((t,l)=>t+l.sets.reduce((u,x)=>u+(x.min||0),0),0))),sets,log});save('workouts');U.wk=null;U.progOpen=null;U.pickEx=false;U.tab='home';render();window.scrollTo(0,0);toast(newPR.length?'¡Nuevo récord en '+newPR.slice(0,2).join(' y ')+(newPR.length>2?' y más':'')+'!':'¡Entreno guardado!')}
 
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v,o=U.ob;
  if(a==='ovclose'){if(e.target===el){U.sheet=null;render()}return}
@@ -1023,7 +1131,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  case'close-prog':U.progOpen=null;render();window.scrollTo(0,0);break;
  case'pick-prog':S.profile.prog=v;save('profile');render();toast('Rutina elegida');break;
  case'start':{const p=progById(v);U.wk={p:v,s:+el.dataset.s,items:p.ses[+el.dataset.s].items.map(it=>Object.assign({},it,{k:uid()})),t0:Date.now(),done:{},vals:{},n:{},rest:0}};U.tab='train';render();window.scrollTo(0,0);break;
- case'set':{const k=el.dataset.i+'-'+el.dataset.k;const ri=document.querySelector(`[data-wr="${k}"][data-f=r]`),ki=document.querySelector(`[data-wr="${k}"][data-f=kg]`);U.wk.vals[k]={r:ri?ri.value:'',kg:ki?ki.value:''};if(U.wk.done[k])delete U.wk.done[k];else{if(!(+U.wk.vals[k].r>0)){toast('Escribe las repeticiones de la serie');break}U.wk.done[k]=1;const d=+el.dataset.d;if(d)U.wk.rest=Date.now()+d*1000}render();break}
+ case'set':{const k=el.dataset.i+'-'+el.dataset.k;const ri=document.querySelector(`[data-wr="${k}"][data-f=r]`),ki=document.querySelector(`[data-wr="${k}"][data-f=kg]`);U.wk.vals[k]={r:ri?ri.value:'',kg:ki?ki.value:''};if(U.wk.done[k])delete U.wk.done[k];else{if(!el.dataset.c&&!(+U.wk.vals[k].r>0)){toast('Escribe las repeticiones de la serie');break}U.wk.done[k]=1;const d=+el.dataset.d;if(d)U.wk.rest=Date.now()+d*1000}render();break}
  case'set-add':{const it=U.wk.items.find(x=>x.k===v);U.wk.n[v]=(U.wk.n[v]||it.s)+1;render();break}
  case'set-rm':{const it=U.wk.items.find(x=>x.k===v),n=(U.wk.n[v]||it.s);if(n>1){U.wk.n[v]=n-1;delete U.wk.done[v+'-'+(n-1)]}render();break}
  case'wk-rm':{U.wk.items=U.wk.items.filter(x=>x.k!==v);Object.keys(U.wk.done).forEach(k=>{if(k.startsWith(v+'-'))delete U.wk.done[k]});render();toast('Ejercicio quitado de este entreno');break}
@@ -1049,6 +1157,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  case'ex-prog':U.exMet=null;U.sheet={type:'prog',id:v};render();break;
  case'exmet':U.exMet=v;render();break;
  case'rest-add':U.wk.rest+=15000;render();break;case'rest-skip':U.wk.rest=0;render();break;
+ case'imp-k':U.sheet.a.kind=v;render();break;case'imp-save':impSave();break;
  case'wk-cancel':U.wk=null;U.pickEx=false;render();break;case'wk-finish':finishWk();break;
  case'wkdel':S.workouts=S.workouts.filter(w=>w.id!==v);save('workouts');render();break;
  case'ex':if(U.pickEx&&el.classList.contains('exc')){if(U.pickFor){const p=progById(U.edit),ss=p&&p.ses[U.pickFor.si];if(ss){ss.items.push(X(v,3,'10',90));save('progs')}}else if(U.wk)U.wk.items.push(Object.assign(X(v,3,'10',90),{k:uid()}));U.pickEx=false;U.pickFor=null;render();window.scrollTo(0,document.body.scrollHeight);toast('Ejercicio añadido');break}U.exSx=null;U.sheet={type:'ex',id:v};render();break;case'exsx':U.exSx=v;render();break;
@@ -1096,6 +1205,7 @@ document.addEventListener('input',e=>{const t=e.target;
 document.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.p){S.profile[t.dataset.p]=t.id==='p-name'?t.value:+t.value;save('profile');render();return}
  if(t.dataset.aiOn!=null){U.sheet.ai.items[+t.dataset.aiOn].on=t.checked;render();return}if(t.dataset.aiG!=null){render();return}
+ if(t.id==='gpx-f'&&t.files[0]){const f=t.files[0];t.value='';if(f.size>40e6){toast('El archivo es demasiado grande');return}f.text().then(tx=>{const a=parseAct(tx);if(!a){toast('No he podido leer el archivo. Usa un GPX o TCX.');return}a.dup=S.workouts.some(w=>w.d===a.d&&Math.abs(wkKm(w)-a.km)<0.05);U.sheet={type:'imp',a};render()});return}
  if(t.id==='ai-f'&&t.files[0]){(async()=>{const a=U.sheet.ai;a.blob=await resize(t.files[0]);if(a.url)URL.revokeObjectURL(a.url);a.url=URL.createObjectURL(a.blob);render()})()}});
 document.addEventListener('submit',e=>{e.preventDefault();const t=e.target;
  if(t.id==='wform'){const v=+document.getElementById('w-in').value;if(!(v>20&&v<400)){toast('Escribe un peso válido');return}S.weights=S.weights.filter(w=>w.d!==today()).concat({d:today(),kg:v});save('weights');render();toast('Peso registrado')}
