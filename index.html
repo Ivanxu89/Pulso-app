@@ -1215,7 +1215,7 @@ function supInput(t){const sh=U.sheet;if(!sh||sh.type!=='sup-edit')return false;
 /* Aviso dentro de la app (y notificación del navegador si hay permiso) */
 function supTick(){if(!S.profile||!supList().length)return;const d=today(),hm=nowHM();let seen={};try{seen=JSON.parse(localStorage.getItem('pulso-supn')||'{}')}catch(e){}if(seen.d!==d)seen={d,k:[]};
  const due=supToday(d).filter(x=>!x.done&&x.t<=hm&&!seen.k.includes(x.k));if(!due.length)return;due.forEach(x=>seen.k.push(x.k));try{localStorage.setItem('pulso-supn',JSON.stringify(seen))}catch(e){}
- const txt='Toca tomar: '+due.map(x=>x.s.n+(x.s.dose?' ('+x.s.dose+')':'')).join(', ');toast(txt);if(U.tab==='home'&&!U.sheet)render();
+ const txt='Toca tomar: '+due.map(x=>x.s.n+(x.s.dose?' ('+x.s.dose+')':'')).join(', ');toast(txt);if(U.tab==='nutri'&&U.nsub==='suple'&&!U.sheet)render();
  if(!NATIVE&&!window.claude&&'Notification' in window&&Notification.permission==='granted'&&document.visibilityState!=='visible'){const o={body:due.map(x=>x.s.n+' · '+x.t).join('\n'),icon:'icons/icon-192.png',tag:'pulso-sup'};(navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification('Toca tu suplementación',o)):Promise.reject()).catch(()=>{try{new Notification('Toca tu suplementación',o)}catch(e){}})}}
 setInterval(supTick,30000);setTimeout(()=>{supTick();supSync()},3000);
 
@@ -1366,7 +1366,6 @@ function viewHome(){const P=S.profile,d=today(),T=targetsFor(d),dd=day(d),t=tot(
  <section class="card"><div class="row"><div><div class="ct">Objetivos de hoy</div><div class="cs">${done} de 5 · cumple 4 para sumar a tu racha</div></div><button class="chip" data-a="tab" data-v="prog" data-s="logros">Logros</button></div>
   <div class="goals">${g.map(x=>`<div class="gl ${x.ok?'ok':''}"><span class="ck">${x.ok?I.ok:''}</span><span class="t">${x.n}</span><span class="v num">${x.v}</span></div>`).join('')}</div>
   <div class="streak">${I.flame}<b class="num">${sk}</b><span>${sk===1?'día':'días'} de racha${unl.length?'':' · completa objetivos para ganar medallas'}</span><span style="flex:1"></span>${unl.map(a=>medalSVG(a[3],30)).join('')}</div></section>
- ${supCard()}
  <section class="card"><div class="steps"><div class="rings" style="width:96px;height:96px">${ring(st,SG,96,9,'var(--cy)')}<div class="in">${I.shoe}</div></div>
   <div><div class="ct">Pasos</div><div class="num" style="font-family:'Inter Tight',Inter,system-ui,sans-serif;font-size:26px;font-weight:800">${fmtN(st)} <span class="mute" style="font-size:15px;font-weight:600">/ ${fmtN(SG)}</span></div>
   <div class="sbtn"><button data-a="steps" data-v="500">+500</button><button data-a="steps" data-v="1000">+1.000</button><button data-a="steps" data-v="2500">+2.500</button><button data-a="steps-edit">Editar</button></div></div></div>
